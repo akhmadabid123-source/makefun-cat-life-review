@@ -1,31 +1,31 @@
-"""Emit a cat's one-line review of its human's life choices.
+"""Print a cat's star-rated review of its human's life choices.
 
-Review-format verdict in the cat's own voice: a star rating, then two of
-the human's choices judged by feline priorities -- a partner allergic to
-the cat, and late hours for an employer who would replace him within the
-week. The turn lands on the cat being called the difficult one, which
-reverses who has actually been making the unreasonable choices.
+The verdict is written the way a cat would file it: a two-star rating,
+then the evidence. First the partner who is allergic to the cat, then
+the employer who would replace the human by Friday despite the late
+hours. Against that record, the closing reversal -- the cat is somehow
+the difficult one -- is the judgment the whole line has been building
+toward, and it stops there.
 """
 
 import os
 from pathlib import Path
 
-LINE = (
-    "Two stars: an allergic girlfriend, a boss who'd replace him by "
+REVIEW = (
+    "Two stars: allergic girlfriend, a boss who'd replace him by "
     "Friday, and somehow I'm the difficult one."
 )
 
 
-def main() -> None:
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+def emit() -> None:
+    target_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     try:
-        out_dir.mkdir(parents=True, exist_ok=True)
-        (out_dir / "entry.txt").write_text(LINE, encoding="utf-8")
+        target_dir.mkdir(parents=True, exist_ok=True)
+        (target_dir / "entry.txt").write_text(REVIEW, encoding="utf-8")
     except OSError:
-        # Stdout still carries the line if the output folder is unwritable.
         pass
-    print(LINE)
+    print(REVIEW)
 
 
 if __name__ == "__main__":
-    main()
+    emit()
